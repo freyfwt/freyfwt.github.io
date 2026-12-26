@@ -1,166 +1,532 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>freyfwt · Personal Projects &amp; Systems Hub</title>
+<meta name="description" content="系统工程、大模型推理与 AI 研发工具 —— freyfwt 个人项目与技术作品总导航站。">
 <style>
-:root{--bg:#07111b;--panel:#0c1a26;--panel2:#102334;--stroke:#29445a;--text:#edf6fb;--muted:#8ea7b9;--cyan:#36d8d2;--blue:#58aaff;--violet:#a77bff;--amber:#ffc066;--pink:#ff73aa;--green:#62d993}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(1100px 520px at 12% -8%,rgba(54,216,210,.12),transparent 60%),radial-gradient(900px 500px at 90% 0%,rgba(88,170,255,.11),transparent 58%),var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.mono{font-family:Consolas,"Cascadia Code",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(12,26,38,.86);border-bottom:1px solid var(--stroke)}
-.topbar-in{max-width:1160px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 10px rgba(54,216,210,.6)}
-.nav{display:flex;align-items:center;gap:10px;font-size:12.5px}
-.nav a{padding:5px 11px;border-radius:6px;border:1px solid transparent;color:#b7ccd9;transition:.15s}
-.nav a:hover{border-color:var(--stroke);background:var(--panel2);color:var(--text)}
-.wrap{max-width:1160px;margin:0 auto;padding:42px 22px 64px}
-.hero{padding:26px 28px;border-radius:14px;background:linear-gradient(145deg,rgba(16,35,52,.92),rgba(12,26,38,.96));border:1px solid var(--stroke);margin-bottom:28px}
-.hero-kicker{font-size:12px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em}
-.hero p{margin:0;color:var(--muted);max-width:780px;font-size:15px}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tag{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--stroke);background:#0a1925;color:#cde0ec}
-.sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
-.sec-title h2{margin:0;font-size:17px;color:var(--text)}
-.sec-title span{font-size:12px;color:var(--muted)}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:20px}
-.proj{background:var(--panel);border:1px solid var(--stroke);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color .18s,transform .18s}
-.proj:hover{border-color:#46789a;transform:translateY(-2px)}
-.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.proj-type{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--stroke);background:#0e2131;color:var(--cyan);white-space:nowrap}
-.proj-type.violet{color:var(--violet);border-color:#473369;background:#171128}
-.proj-type.amber{color:var(--amber);border-color:#5c4620;background:#1e190d}
-.proj h3{margin:0 0 4px;font-size:20px}
-.proj-sub{font-size:12px;color:var(--muted)}
-.proj-desc{margin:0;color:#bfd3e0;font-size:13.5px}
-.feat-list{margin:0;padding-left:18px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:5px}
-.feat-list b{color:#dcecf6}
-.sub-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sub-card{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;background:#08141f;border:1px solid #1e374a;transition:.15s}
-.sub-card:hover{border-color:var(--cyan);background:#0b1d2c}
-.sub-card strong{font-size:13px;color:var(--text)}
-.sub-card span{font-size:11.5px;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:12px;border-top:1px solid #182e40}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:600;border:1px solid var(--stroke);background:var(--panel2);color:var(--text);transition:.15s}
-.btn:hover{border-color:#4e7f9e;background:#153044}
-.btn.primary{background:#14384a;border-color:var(--cyan)}
-.btn.primary:hover{background:#1b4c63}
-.btn.violet{background:#23173a;border-color:var(--violet)}
-.btn.violet:hover{background:#2f1f4f}
-.btn.amber{background:#2b1f0e;border-color:var(--amber)}
-.btn.amber:hover{background:#3d2c14}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid #182b3b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
-@media (max-width:560px){.projects{grid-template-columns:1fr}.sub-links{grid-template-columns:1fr}}
+/* ==========================================================================
+   Morandi 4-Color Raw Scales (Aligned with template.html v1.0)
+   Blue · White · Gray · Black
+   ========================================================================== */
+:root {
+  /* White · 雾白系 */
+  --white-0:   #FFFFFF;
+  --white-50:  #F6F8FA;
+  --white-100: #ECEFF3;
+  --white-150: #E3E8EE;
+
+  /* Morandi Blue · 莫兰迪蓝系 */
+  --blue-50:   #EDF2F6;
+  --blue-100:  #D8E2EB;
+  --blue-200:  #B6C7D6;
+  --blue-300:  #8DA5B9;
+  --blue-400:  #6B879E;
+  --blue-500:  #516C82;
+  --blue-600:  #3C5366;
+  --blue-700:  #293A49;
+
+  /* Morandi Gray · 莫兰迪灰系 */
+  --gray-100:  #E2E5E9;
+  --gray-200:  #CED4DC;
+  --gray-300:  #AEB6C0;
+  --gray-400:  #848E9A;
+  --gray-500:  #5E6772;
+  --gray-600:  #454D57;
+  --gray-700:  #313840;
+
+  /* Ink Black · 墨黑系 */
+  --black-700: #252B32;
+  --black-800: #1C2127;
+  --black-900: #14181D;
+  --black-950: #0E1115;
+
+  /* Semantic Tokens · Light Theme */
+  --bg-canvas:     var(--white-50);
+  --bg-surface:    var(--white-0);
+  --bg-subtle:     var(--white-100);
+  --bg-hover:      var(--white-150);
+  --bg-nav:        rgba(246, 248, 250, 0.84);
+
+  --text-primary:  var(--black-900);
+  --text-body:     var(--gray-600);
+  --text-muted:    var(--gray-500);
+  --text-faint:    var(--gray-400);
+  --text-inverse:  var(--white-0);
+
+  --accent:        var(--blue-500);
+  --accent-hover:  var(--blue-600);
+  --accent-mid:    var(--blue-400);
+  --accent-soft:   var(--blue-50);
+  --accent-border: var(--blue-200);
+
+  --border:        var(--gray-100);
+  --border-strong: var(--gray-200);
+  --grid-dot:      rgba(107, 135, 158, 0.16);
+  --shadow-sm:     0 1px 2px rgba(20, 24, 29, 0.04);
+  --shadow-md:     0 10px 26px -12px rgba(41, 58, 73, 0.14);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code",
+               ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --max-w:     1120px;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-canvas:     var(--black-900);
+  --bg-surface:    var(--black-800);
+  --bg-subtle:     var(--black-700);
+  --bg-hover:      var(--gray-700);
+  --bg-nav:        rgba(20, 24, 29, 0.84);
+
+  --text-primary:  var(--white-50);
+  --text-body:     var(--gray-200);
+  --text-muted:    var(--gray-300);
+  --text-faint:    var(--gray-400);
+  --text-inverse:  var(--black-950);
+
+  --accent:        var(--blue-300);
+  --accent-hover:  var(--blue-200);
+  --accent-mid:    var(--blue-400);
+  --accent-soft:   rgba(141, 165, 185, 0.14);
+  --accent-border: rgba(141, 165, 185, 0.34);
+
+  --border:        rgba(206, 212, 220, 0.11);
+  --border-strong: rgba(206, 212, 220, 0.22);
+  --grid-dot:      rgba(141, 165, 185, 0.14);
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md:     0 12px 28px -10px rgba(0, 0, 0, 0.45);
+}
+
+/* Base Reset & Architectural Canvas */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    radial-gradient(900px 420px at 88% -8%, rgba(141, 165, 185, 0.14), transparent 62%);
+  background-size: 24px 24px, 100% 100%;
+  background-position: 0 0, top center;
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+::selection { background: var(--blue-200); color: var(--black-900); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 36px 24px 72px; }
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a {
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background .15s, color .15s;
+}
+.nav a:hover { background: var(--bg-subtle); color: var(--text-primary); }
+.theme-btn {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Hero */
+.hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+.kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(107, 135, 158, 0.24);
+}
+.hero-title {
+  margin: 2px 0 0;
+  color: var(--text-primary);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 750;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.hero-title .accent { color: var(--accent); }
+.hero-lead { margin: 0; max-width: 760px; color: var(--text-muted); font-size: 14.5px; }
+.hero .tags { margin-top: 4px; }
+
+/* Section Headers */
+.sec { margin-top: 28px; }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-head h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+.sec-sub { font-size: 12px; color: var(--text-faint); }
+
+/* Bento Project Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.span-2 { grid-column: span 2; }
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { border-color: var(--accent-border); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.card h3 { margin: 0 0 4px; font-size: 18.5px; font-weight: 700; letter-spacing: -0.015em; color: var(--text-primary); }
+.card-sub { font-size: 12px; color: var(--text-faint); }
+.card-desc { margin: 0; font-size: 13.5px; color: var(--text-body); }
+
+.badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+}
+.badge.ink { background: var(--text-primary); color: var(--text-inverse); border-color: transparent; }
+.badge.subtle { background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border-strong); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.feat-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.feat-list b { color: var(--text-primary); }
+
+.sub-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sub-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.sub-link:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+.sub-link strong { font-size: 13.5px; color: var(--text-primary); }
+.sub-link span { font-size: 11.5px; color: var(--text-faint); }
+
+.card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn:hover { background: var(--bg-subtle); border-color: var(--accent); }
+.btn-primary { background: var(--text-primary); color: var(--text-inverse); border-color: var(--text-primary); }
+.btn-primary:hover { background: var(--blue-600); border-color: var(--blue-600); color: var(--white-0); }
+.btn-accent { background: var(--accent); color: var(--white-0); border-color: var(--accent); }
+.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--white-0); }
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] .btn-accent:hover { color: var(--black-950); }
+
+.footer {
+  margin-top: 52px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+.footer a { color: var(--accent); }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .span-2 { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  .topbar-in { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 56px; }
+  .hero, .card { padding: 20px 18px; }
+  .sub-links { grid-template-columns: 1fr; }
+  .nav a.hide-sm { display: none; }
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="./"><span class="brand-dot"></span><span>freyfwt</span></a>
-    <nav class="nav">
+    <a class="brand" href="./">
+      <span class="brand-mark mono">F</span>
+      <span>freyfwt</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
       <a href="https://freyfwt.github.io/llm-analysis/">LLM Analysis</a>
       <a href="https://freyfwt.github.io/eplb-breakeven/">EPLB 拐点</a>
-      <a href="https://github.com/freyfwt/DeepViewer" target="_blank" rel="noopener">DeepViewer ↗</a>
+      <a class="hide-sm" href="https://github.com/freyfwt/DeepViewer" target="_blank" rel="noopener">DeepViewer ↗</a>
       <a href="https://github.com/freyfwt" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">DARK</button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <!-- Hero -->
   <section class="hero">
-    <div class="hero-kicker mono">freyfwt.github.io · Personal Navigation Hub</div>
-    <h1>系统工程、大模型推理与 AI 研发工具</h1>
-    <p>个人项目与技术作品总导航站。各子项目保持独立仓库与演进节奏，涵盖前沿大模型架构/性能白皮书、开源 AI 代码理解与审查桌面端，以及未来持续扩展的独立工具与实验项目。</p>
-    <div class="hero-tags mono">
+    <div class="kicker mono">
+      <span class="kicker-dot"></span>
+      <span>freyfwt.github.io · Personal Navigation Hub</span>
+    </div>
+    <h1 class="hero-title">系统工程、大模型推理与 <span class="accent">AI 研发工具</span></h1>
+    <p class="hero-lead">
+      个人项目与技术作品总导航站。各子项目保持独立仓库与演进节奏，涵盖前沿大模型架构/性能白皮书、开源 AI 代码理解与审查桌面端，以及未来持续扩展的独立工具与实验项目。
+    </p>
+    <div class="tags mono">
       <span class="tag">LLM Inference &amp; Roofline</span>
       <span class="tag">Ascend NPU / vLLM-Ascend</span>
       <span class="tag">Local-First Agentic DevTools</span>
     </div>
   </section>
 
-  <div class="sec-title">
-    <h2>精选项目 · Featured Projects</h2>
-    <span class="mono">Modular Multi-Repo Architecture</span>
-  </div>
+  <!-- Projects -->
+  <section class="sec" id="projects">
+    <div class="sec-head">
+      <h2>项目 · Projects</h2>
+      <span class="sec-sub mono">Modular Multi-Repo Architecture</span>
+    </div>
 
-  <section class="projects">
-    <!-- Project 1: LLM Analysis -->
-    <article class="proj">
-      <div class="proj-top">
-        <div>
-          <h3>LLM Analysis · 大模型结构与性能分析</h3>
-          <div class="proj-sub mono">freyfwt.github.io/llm-analysis/ · Interactive Systems Whitepapers</div>
+    <div class="grid-2">
+      <!-- Project 1: LLM Analysis (Full-width Flagship Bento Card) -->
+      <article class="card span-2">
+        <div class="card-top">
+          <div>
+            <h3>LLM Analysis · 大模型结构与性能分析</h3>
+            <div class="card-sub mono">freyfwt.github.io/llm-analysis/ · Interactive Systems Whitepapers</div>
+          </div>
+          <span class="badge mono">子站点项目</span>
         </div>
-        <span class="proj-type">子站点项目</span>
-      </div>
-      <p class="proj-desc">面向推理引擎与异构硬件（Ascend 950 / GPU）的交互式大模型剖析合集。每个模型作为二级页面独立呈现，严格基于 Safetensors 权重头与上游源码对账，内置算子数据流、KV/State 缓存矩阵、显存计算器与纯 P / 纯 D Roofline 仿真器。</p>
-      <div class="sub-links">
-        <a class="sub-card" href="https://freyfwt.github.io/llm-analysis/mistral5/">
-          <strong>Mistral 5 · Nano 95B vs Flash 422B →</strong>
-          <span class="mono">GDP + Sparse MQA + MXFP4 MoE · 950</span>
-        </a>
-        <a class="sub-card" href="https://freyfwt.github.io/llm-analysis/deepseek-v4.1-flash/">
-          <strong>DeepSeek-V4.1-Flash →</strong>
-          <span class="mono">4-Stream mHC + MLA/SWA + DSpark</span>
-        </a>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="https://freyfwt.github.io/llm-analysis/">进入大模型分析总览 →</a>
-        <a class="btn" href="https://github.com/freyfwt/llm-analysis" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-      </div>
-    </article>
+        <p class="card-desc">
+          面向推理引擎与异构硬件（Ascend 950 / GPU）的交互式大模型剖析合集。每个模型作为二级页面独立呈现，严格基于 Safetensors 权重头与上游源码对账，内置算子数据流、KV/State 缓存矩阵、显存计算器与纯 P / 纯 D Roofline 仿真器。
+        </p>
+        <div class="sub-links">
+          <a class="sub-link" href="https://freyfwt.github.io/llm-analysis/mistral5/">
+            <strong>Mistral 5 · Nano 95B vs Flash 422B →</strong>
+            <span class="mono">GDP + Sparse MQA + MXFP4 MoE · 950</span>
+          </a>
+          <a class="sub-link" href="https://freyfwt.github.io/llm-analysis/deepseek-v4.1-flash/">
+            <strong>DeepSeek-V4.1-Flash →</strong>
+            <span class="mono">4-Stream mHC + MLA/SWA + DSpark</span>
+          </a>
+        </div>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://freyfwt.github.io/llm-analysis/">进入大模型分析总览 →</a>
+          <a class="btn" href="https://github.com/freyfwt/llm-analysis" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        </div>
+      </article>
 
-    <!-- Project 2: EPLB Breakeven Guide -->
-    <article class="proj">
-      <div class="proj-top">
-        <div>
-          <h3>EPLB Breakeven · 专家并行负载均衡生效拐点指南</h3>
-          <div class="proj-sub mono">freyfwt.github.io/eplb-breakeven/ · Interactive Roofline Calculator</div>
+      <!-- Project 2: EPLB Breakeven Guide -->
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <h3>EPLB Breakeven · 专家并行负载均衡生效拐点指南</h3>
+            <div class="card-sub mono">freyfwt.github.io/eplb-breakeven/ · Interactive Roofline Calculator</div>
+          </div>
+          <span class="badge subtle mono">互动专题工具</span>
         </div>
-        <span class="proj-type amber">互动专题工具</span>
-      </div>
-      <p class="proj-desc">面向 MoE Wide-EP 推理系统的 EPLB 盈亏平衡理论推导与互动测算工具。解释“为何低负载开启冗余 EPLB 反而劣化 TPOT”，统一算力墙与跨机 RoCE Incast 通信墙双拐点公式，支持浅色 / 深色双主题与离线单文件使用。</p>
-      <ul class="feat-list">
-        <li><b>30 秒物理直觉 &amp; Roofline 交叉相图</b>：4 卡同步屏障竞速动画 + 实时交互悬停曲线，一眼区分负收益访存底板区与正收益甜点区。</li>
-        <li><b>全解耦参数计算器</b>：芯片（<code>Ascend 950DT / 950PR / 910C / H200</code>）、6 种量化（<code>W4A8INT / W8A8INT / W4A4MXFP / W4A8MXFP / W8A8MXFP / BF16</code>）、7 款 2026 前沿开源 MoE（<code>GLM-5.4 / Hy4 / DeepSeek-V4 / Qwen3.8-2.4T / Mistral 5 Flash / Kimi-K3.1-Pro</code>）与 <code>ep_size</code> 独立组合、全子项可手改。</li>
-        <li><b>工程落地即用</b>：内置卡级峰均比 <code>ρ₀</code> 点击速查表，支持一键复制 Python 速算函数与 Markdown 判定摘要。</li>
-      </ul>
-      <div class="actions">
-        <a class="btn amber" href="https://freyfwt.github.io/eplb-breakeven/">打开 EPLB 拐点互动指南 →</a>
-        <a class="btn" href="https://github.com/freyfwt/eplb-breakeven" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-      </div>
-    </article>
+        <p class="card-desc">
+          面向 MoE Wide-EP 推理系统的 EPLB 盈亏平衡理论推导与互动测算工具。解释“为何低负载开启冗余 EPLB 反而劣化 TPOT”，统一算力墙与跨机 RoCE Incast 通信墙双拐点公式，支持浅色 / 深色双主题与离线单文件使用。
+        </p>
+        <ul class="feat-list">
+          <li><b>30 秒物理直觉 &amp; Roofline 交叉相图</b>：4 卡同步屏障竞速动画 + 实时交互悬停曲线，一眼区分负收益访存底板区与正收益甜点区。</li>
+          <li><b>全解耦参数计算器</b>：芯片（<code>Ascend 950DT / 950PR / 910C / H200</code>）、6 种量化（<code>W4A8INT / W8A8INT / W4A4MXFP / W4A8MXFP / W8A8MXFP / BF16</code>）、7 款 2026 前沿开源 MoE（<code>GLM-5.4 / Hy4 / DeepSeek-V4 / Qwen3.8-2.4T / Mistral 5 Flash / Kimi-K3.1-Pro</code>）与 <code>ep_size</code> 独立组合、全子项可手改。</li>
+          <li><b>工程落地即用</b>：内置卡级峰均比 <code>ρ₀</code> 点击速查表，支持一键复制 Python 速算函数与 Markdown 判定摘要。</li>
+        </ul>
+        <div class="card-foot">
+          <a class="btn btn-accent" href="https://freyfwt.github.io/eplb-breakeven/">打开 EPLB 拐点互动指南 →</a>
+          <a class="btn" href="https://github.com/freyfwt/eplb-breakeven" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        </div>
+      </article>
 
-    <!-- Project 2: DeepViewer -->
-    <article class="proj">
-      <div class="proj-top">
-        <div>
-          <h3>DeepViewer · 本地优先 AI PR 理解与审查工作台</h3>
-          <div class="proj-sub mono">github.com/freyfwt/DeepViewer · Open Source · v0.1.0 Desktop</div>
+      <!-- Project 3: DeepViewer -->
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <h3>DeepViewer · 本地优先 AI PR 理解与审查工作台</h3>
+            <div class="card-sub mono">github.com/freyfwt/DeepViewer · Open Source · v0.1.0 Desktop</div>
+          </div>
+          <span class="badge ink mono">桌面端开源工具</span>
         </div>
-        <span class="proj-type violet">桌面端开源工具</span>
-      </div>
-      <p class="proj-desc">以自定义 Agent API 与仓库级跨文件上下文为核心的开源 PR 审查工作台，彻底解耦「私有代码理解走读」与「人工把关对外发布 Review」，提供开箱即用的 macOS / Windows 原生桌面端。</p>
-      <ul class="feat-list">
-        <li><b>跨文件 Agent 工具箱</b>：本地 Bare Repo + Detached Worktree 缓存，支持 <code>read_file</code> / <code>search_code</code> / <code>git_blame</code>，拒绝只看 Diff 盲猜。</li>
-        <li><b>精细走读与 Human-in-the-Loop</b>：分栏 Shiki Diff + 语义块走读持久化于 SQLite；AI 评论默认不勾选，支持侧边 AI 讨论抽屉验证后一键汇总提交 GitHub Review。</li>
-        <li><b>原生独立安装包 &amp; 隐私优先</b>：内置便携 Node + macOS <code>WKWebView</code> / Windows <code>WebView2</code>，仅监听 <code>127.0.0.1</code>，Token/Key 采用 AES-256-GCM 本地加密。</li>
-      </ul>
-      <div class="actions">
-        <a class="btn violet" href="https://github.com/freyfwt/DeepViewer/releases/latest" target="_blank" rel="noopener">下载 v0.1.0 桌面版 ↗</a>
-        <a class="btn" href="https://github.com/freyfwt/DeepViewer" target="_blank" rel="noopener">查看 GitHub 源码 ↗</a>
-      </div>
-    </article>
+        <p class="card-desc">
+          以自定义 Agent API 与仓库级跨文件上下文为核心的开源 PR 审查工作台，彻底解耦「私有代码理解走读」与「人工把关对外发布 Review」，提供开箱即用的 macOS / Windows 原生桌面端。
+        </p>
+        <ul class="feat-list">
+          <li><b>跨文件 Agent 工具箱</b>：本地 Bare Repo + Detached Worktree 缓存，支持 <code>read_file</code> / <code>search_code</code> / <code>git_blame</code>，拒绝只看 Diff 盲猜。</li>
+          <li><b>精细走读与 Human-in-the-Loop</b>：分栏 Shiki Diff + 语义块走读持久化于 SQLite；AI 评论默认不勾选，支持侧边 AI 讨论抽屉验证后一键汇总提交 GitHub Review。</li>
+          <li><b>原生独立安装包 &amp; 隐私优先</b>：内置便携 Node + macOS <code>WKWebView</code> / Windows <code>WebView2</code>，仅监听 <code>127.0.0.1</code>，Token/Key 采用 AES-256-GCM 本地加密。</li>
+        </ul>
+        <div class="card-foot">
+          <a class="btn btn-primary" href="https://github.com/freyfwt/DeepViewer/releases/latest" target="_blank" rel="noopener">下载 v0.1.0 桌面版 ↗</a>
+          <a class="btn" href="https://github.com/freyfwt/DeepViewer" target="_blank" rel="noopener">查看 GitHub 源码 ↗</a>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <footer>
+  <footer class="footer">
     <span>© 2026 freyfwt · Hosted on GitHub Pages</span>
-    <span class="mono"><a href="https://github.com/freyfwt" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/freyfwt</a></span>
+    <span class="mono"><a href="https://github.com/freyfwt" target="_blank" rel="noopener">github.com/freyfwt</a></span>
   </footer>
 </main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById("themeToggle");
+  const applyTheme = (theme) => {
+    root.setAttribute("data-theme", theme);
+    btn.textContent = theme === "dark" ? "LIGHT" : "DARK";
+    try { localStorage.setItem("freyfwt-theme", theme); } catch {}
+  };
+  const saved = (() => { try { return localStorage.getItem("freyfwt-theme"); } catch { return null; } })();
+  applyTheme(saved || "light");
+  btn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+})();
+</script>
 </body>
 </html>
